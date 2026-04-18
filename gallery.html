@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery 📸</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gallery.css" />
+</head>
+<body class="gallery-page">
+
+  <div id="particles"></div>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="gallery.html" class="nav-link active">Gallery</a>
+    <a href="memories.html" class="nav-link">Memories</a>
+    <a href="wishes.html" class="nav-link">Wishes</a>
+    <a href="secret.html" class="nav-link">🔐</a>
+  </nav>
+
+  <main class="gallery-main">
+    <h1 class="page-title animate-pop">Chuzi's Gallery 📸</h1>
+    <p class="page-sub animate-fade-in">20 years of the most beautiful soul ✨</p>
+
+    <!-- Lightbox overlay -->
+    <div id="lightbox" class="lightbox hidden">
+      <button id="lb-close" class="lb-close">✕</button>
+      <button id="lb-prev" class="lb-arrow lb-prev">‹</button>
+      <img id="lb-img" src="" alt="photo" />
+      <p id="lb-caption" class="lb-caption"></p>
+      <button id="lb-next" class="lb-arrow lb-next">›</button>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div class="nav-buttons">
+      <a href="index.html" class="btn btn-outline">← Home</a>
+      <a href="memories.html" class="btn">Memories →</a>
+    </div>
+  </main>
+
+  <script src="gate.js"></script>
+  <script src="particles.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

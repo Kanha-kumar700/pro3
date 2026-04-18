@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Wishes 🎉</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="wishes.css" />
+</head>
+<body class="wishes-page">
+
+  <div id="particles"></div>
+
+  <!-- Fireworks canvas -->
+  <canvas id="fireworks-canvas"></canvas>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="memories.html" class="nav-link">Memories</a>
+    <a href="wishes.html" class="nav-link active">Wishes</a>
+  </nav>
+
+  <main class="wishes-main">
+    <h1 class="page-title animate-pop">My Wishes For Chuzi 🎉</h1>
+    <p class="page-sub animate-fade-in">wishes for 20 beautiful years 💖</p>
+
+    <div class="wishes-cards" id="wishes-cards">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- Final love note -->
+    <div class="love-note animate-fade-in">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <p>Click to open 💌</p>
+        </div>
+      </div>
+      <div class="letter hidden" id="letter">
+        <p id="letter-text"></p>
+      </div>
+    </div>
+
+    <button id="fireworks-btn" class="btn fireworks-btn">🎆 Launch Fireworks!</button>
+
+    <div class="nav-buttons">
+      <a href="memories.html" class="btn btn-outline">← Memories</a>
+      <a href="secret.html" class="btn secret-nav-btn">🔐 There's a Secret for You →</a>
+    </div>
+  </main>
+
+  <script src="gate.js"></script>
+  <script src="particles.js"></script>
+  <script src="fireworks.js"></script>
+  <script src="wishes.js"></script>
+</body>
+</html>

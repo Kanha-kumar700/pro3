@@ -1,0 +1,144 @@
+/* ===== SITE GATE ===== */
+#site-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: linear-gradient(135deg, #0d0015 0%, #1a0a2e 60%, #2d0050 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#site-gate.unlocking {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.gate-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gate-box {
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  padding: 44px 32px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,107,157,0.25);
+  border-radius: 24px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,107,157,0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.gate-lock {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+  animation: float 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255,107,157,0.7));
+}
+
+.gate-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  background: linear-gradient(135deg, #ffd700, #ff6b9d, #ce93d8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+
+.gate-sub {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.85rem;
+  margin-bottom: 28px;
+}
+
+.gate-input {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 30px;
+  border: 2px solid rgba(255,107,157,0.35);
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: 0.15em;
+  outline: none;
+  margin-bottom: 14px;
+  transition: border 0.3s, box-shadow 0.3s;
+  font-family: 'Poppins', sans-serif;
+}
+.gate-input::placeholder {
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.05em;
+}
+.gate-input:focus {
+  border-color: #ff6b9d;
+  box-shadow: 0 0 20px rgba(255,107,157,0.3);
+}
+
+.gate-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #ff6b9d, #9c27b0);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(255,107,157,0.4);
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.05em;
+}
+.gate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(255,107,157,0.6);
+}
+
+.gate-error {
+  margin-top: 12px;
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  min-height: 20px;
+  transition: opacity 0.3s;
+}
+
+.gate-hint {
+  margin-top: 20px;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.2);
+}
+
+@keyframes gateShake {
+  0%,100% { transform: translateX(0); }
+  20%,60%  { transform: translateX(-10px); }
+  40%,80%  { transform: translateX(10px); }
+}
+.gate-shake { animation: gateShake 0.4s ease; }
+
+/* Mini floating hearts for gate background */
+.gate-heart {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: gateHeartRise linear infinite;
+  pointer-events: none;
+}
+@keyframes gateHeartRise {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}

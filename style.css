@@ -1,0 +1,144 @@
+/* ===== GLOBAL STYLES ===== */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:    #ff6b9d;
+  --rose:    #ff4081;
+  --purple:  #9c27b0;
+  --lavender:#ce93d8;
+  --gold:    #ffd700;
+  --white:   #fff;
+  --dark:    #1a0a2e;
+  --card-bg: rgba(255,255,255,0.08);
+  --glass:   rgba(255,255,255,0.12);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  color: var(--white);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ---- Gradient backgrounds per page ---- */
+.home-page     { background: linear-gradient(135deg, #1a0a2e 0%, #6a0572 50%, #c2185b 100%); }
+.gallery-page  { background: linear-gradient(135deg, #0a1628 0%, #0d3b6e 50%, #1565c0 100%); }
+.memories-page { background: linear-gradient(135deg, #1a0a00 0%, #b34700 50%, #e65100 100%); }
+.wishes-page   { background: linear-gradient(135deg, #1a0a2e 0%, #880e4f 50%, #ad1457 100%); }
+
+/* ---- Particles / Balloon container ---- */
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+/* ---- Nav ---- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 8px;
+  padding: 14px 20px;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 6px 16px;
+  border-radius: 20px;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--white);
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(255,107,157,0.4);
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(255,107,157,0.6); }
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--pink);
+  box-shadow: none;
+}
+.btn-outline:hover { background: rgba(255,107,157,0.15); }
+
+/* ---- Page titles ---- */
+.page-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--gold), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.page-sub {
+  text-align: center;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 40px;
+  font-size: 1rem;
+}
+
+/* ---- Nav buttons at bottom ---- */
+.nav-buttons {
+  display: flex; justify-content: center; gap: 16px;
+  margin-top: 50px; flex-wrap: wrap;
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn   { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes popIn    { from { opacity:0; transform:scale(0.7); } to { opacity:1; transform:scale(1); } }
+@keyframes float    { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+@keyframes flicker  { 0%,100% { opacity:1; transform:scaleY(1); } 50% { opacity:0.8; transform:scaleY(0.9); } }
+@keyframes shimmer  { 0% { background-position:0% 50%; } 100% { background-position:200% 50%; } }
+
+.animate-fade-in { animation: fadeIn 0.8s ease forwards; opacity: 0; }
+.animate-pop     { animation: popIn  0.6s cubic-bezier(0.34,1.56,0.64,1) forwards; opacity: 0; }
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+.delay-3 { animation-delay: 0.9s; }
+.delay-4 { animation-delay: 1.2s; }
+
+/* ---- Glass card ---- */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+/* ---- Hidden ---- */
+.hidden { display: none !important; }
